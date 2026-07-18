@@ -8,9 +8,12 @@
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:workers": "vitest run --config vitest.workers.config.ts",
+    "test:all": "npm run test && npm run test:workers",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.6.4",
     "@cloudflare/workers-types": "^4.20240000.0",
     "@vitest/coverage-v8": "^2.0.0",
     "typescript": "^5.5.0",

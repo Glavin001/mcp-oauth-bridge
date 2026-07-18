@@ -33,12 +33,31 @@ https://<your-worker-domain>/<upstream-host>/<upstream-path>
 
 See the implementation plan for the full sequence and design rationale.
 
+## Testing
+
+Two tiers, both runnable in CI without any live server or real API key:
+
+- **`npm test`** — fast Node suite (66 assertions across crypto, config, the
+  `/authorize` + `/token` handlers, the proxy, and the full flow through
+  `worker.fetch`). `npm run test:coverage` adds a v8 report (~99% statements).
+- **`npm run test:workers`** — runs the *same worker inside the real `workerd`
+  runtime* (the engine `wrangler dev` and production both use), via Cloudflare's
+  vitest pool / Miniflare. Outbound fetch is intercepted in-runtime, so it
+  verifies upstream key injection and SSE passthrough on workerd itself. This is
+  the fidelity backstop for the Node suite.
+- **`npm run test:all`** — both tiers.
+- **`test/e2e.sh`** — drives a running worker (`wrangler dev` or deployed) with
+  `curl` for a real, over-the-wire smoke test (needs an upstream API key).
+
+`wrangler dev` runs the Worker on that same local `workerd` runtime, so local
+behavior matches production.
+
 ## Quick start
 
 ```bash
 npm install
 npm run typecheck
-npm test
+npm run test:all
 
 # generate and set the seal secret (once)
 python3 -c "import secrets,base64;print(base64.urlsafe_b64encode(secrets.token_bytes(32)).rstrip(b'=').decode())" \

@@ -17,3 +17,5 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:coverage
+      # Fidelity backstop: run the same worker inside the real workerd runtime.
+      - run: npm run test:workers
