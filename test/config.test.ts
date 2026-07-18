@@ -73,4 +73,9 @@ describe("ipInAnthropicRange", () => {
     expect(ipInAnthropicRange("160.79.112.0")).toBe(false);
     expect(ipInAnthropicRange("8.8.8.8")).toBe(false);
   });
+
+  it("rejects malformed / non-IPv4 input (e.g. an empty or spoofed header)", () => {
+    for (const bad of ["", "1.2.3", "1.2.3.4.5", "999.1.1.1", "a.b.c.d", "::1"])
+      expect(ipInAnthropicRange(bad)).toBe(false);
+  });
 });
