@@ -1,0 +1,12 @@
+name = "mcp-oauth-bridge"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# Non-secret vars. Set SEAL_SECRET separately with `wrangler secret put`.
+[vars]
+# Leave empty during first test, then lock down before sharing (see §7).
+ALLOWED_UPSTREAM_HOSTS = ""
+ACCESS_TTL_SECONDS = "3600"
+REFRESH_TTL_SECONDS = "2592000"
+RESTRICT_TO_ANTHROPIC_EGRESS = "false"
